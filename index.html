@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>টাইনিমাইন্ড লার্নিং – খেলে খেলে শেখা</title>
+<style>
+:root{--bg:#fff7e0;--card:#fff;--ink:#2b2d42;--line:#ffd89b;--p:#ff7a00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d2033;--card:#2a2e48;--ink:#f4f4fb;--line:#4a4f78}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;min-height:100vh;display:flex;justify-content:center}
+main{width:100%;max-width:640px;padding:18px;text-align:center}
+h1{font-size:2rem;margin:8px 0 4px}
+.sub{font-size:1.15rem;opacity:.85;margin:0 0 16px}
+.logo{font-size:4.5rem;display:inline-block;animation:b 1.2s infinite}
+@keyframes b{50%{transform:translateY(-14px)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+a.g,div.g{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:3px solid var(--line);box-shadow:0 6px 0 var(--line);border-radius:24px;padding:20px 14px;transition:transform .15s}
+a.g:hover,a.g:active{transform:translateY(-4px)}
+.e{font-size:3.2rem}
+.t{font-size:1.4rem;font-weight:800;margin:6px 0 2px}
+.d{font-size:1rem;opacity:.85}
+.go{display:inline-block;margin-top:10px;background:var(--p);color:#fff;font-weight:700;border-radius:14px;padding:8px 22px;font-size:1.15rem}
+.soon{opacity:.55;border-style:dashed;box-shadow:none}
+</style>
+</head>
+<body>
+<main>
+  <div class="logo">🦉</div>
+  <h1>টাইনিমাইন্ড লার্নিং</h1>
+  <p class="sub">একটি গেম বেছে নাও, খেলতে খেলতে শেখো!</p>
+  <div class="grid" id="grid"></div>
+</main>
+<script>
+// নতুন গেম যোগ করতে এই তালিকায় একটি লাইন যোগ করো।
+// folder = গেমের ফোল্ডারের নাম, soon:true হলে "শিগগিরই আসছে" দেখাবে।
+const GAMES=[
+  {folder:"english-game",emoji:"🔤",title:"ইংলিশ ফান",desc:"৩০ দিনে দৈনন্দিন ইংরেজি: শোনা, বলা, বানান ও বাক্য গঠন"},
+  {title:"আরও গেম আসছে",emoji:"🎈",desc:"নতুন নতুন গেম শিগগিরই যোগ হবে",soon:true}
+];
+const grid=document.getElementById("grid");
+grid.innerHTML=GAMES.map(g=>g.soon
+  ?`<div class="g soon"><div class="e">${g.emoji}</div><div class="t">${g.title}</div><div class="d">${g.desc}</div></div>`
+  :`<a class="g" href="${g.folder}/"><div class="e">${g.emoji}</div><div class="t">${g.title}</div><div class="d">${g.desc}</div><span class="go">খেলো ▶</span></a>`
+).join("");
+</script>
+</body>
+</html>
