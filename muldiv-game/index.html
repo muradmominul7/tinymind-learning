@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ভাগ ও গুণ</title>
+<style>
+:root{--bg:#fff8ec;--cd:#fff;--tx:#2b2b3a;--mu:#6b6b80;--pr:#ff8a00;--ok:#27ae60;--okb:#d9f7e4;--er:#d93a2b;--erb:#fde0dc;--bl:#2563eb;--or:#e87a00;--gr:#15803d;--ln:#e5d9c3}
+@media(prefers-color-scheme:dark){:root{--bg:#171a2b;--cd:#23273d;--tx:#f2f2fa;--mu:#aab0c8;--okb:#16452d;--erb:#5a2420;--er:#ff8b7e;--ln:#3a3f5c;--bl:#7aa7ff;--or:#ffb04a;--gr:#4ade80}}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:18px;max-width:560px;margin:auto;padding:env(safe-area-inset-top) 10px env(safe-area-inset-bottom);overflow-x:hidden}
+[hidden]{display:none!important}
+.b{min-height:48px;padding:8px 16px;border-radius:14px;border:2px solid var(--ln);background:var(--cd);color:var(--tx);font:inherit;font-weight:700}
+.b.gn{background:var(--ok);border-color:var(--ok);color:#fff}.b.er{background:var(--erb);border-color:var(--er);color:var(--er)}.b.on{background:var(--pr);border-color:var(--pr);color:#fff}.b:disabled{opacity:.45}.b.rd{color:var(--er)}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+h1,h2{text-align:center;margin:8px 0}h2{font-size:16px;margin-top:14px;color:var(--mu)}
+.lk{display:inline-block;padding:12px 0;color:var(--bl);font-weight:700;text-decoration:none}
+.gr{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.dy{min-height:58px;border-radius:14px;border:2px solid var(--ln);background:var(--cd);color:var(--tx);font:inherit;font-size:20px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;padding:2px}
+.dy small{font-size:12px;min-height:14px}.dy.dn{background:var(--okb);border-color:var(--ok)}.dy.md{border-color:var(--pr)}
+.top{display:flex;align-items:center;gap:8px;padding:8px 0}.top b{flex:1}
+.ib{width:48px;height:48px;border-radius:12px;border:2px solid var(--ln);background:var(--cd);color:var(--tx);font-size:22px;padding:0}
+.nav{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.nb{min-height:38px;border:2px solid var(--ln);background:var(--cd);color:var(--tx);border-radius:8px;font:inherit;font-size:13px;padding:0}
+.nb.dn{background:var(--okb);border-color:var(--ok)}.nb.cu{border:3px solid var(--or)}
+.card{background:var(--cd);border-radius:18px;padding:14px;margin:10px 0;text-align:center}
+.qt{font-size:22px;font-weight:700;margin-bottom:8px;line-height:1.5}
+.op{display:grid;gap:8px}.op .b{font-size:22px}
+.dsp{font-size:34px;font-weight:700;min-height:56px;border-bottom:3px solid var(--pr);margin:8px auto;width:60%}
+.pd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pd button{min-height:56px;border-radius:12px;border:2px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;font-size:22px;font-weight:700}
+.pd .gn{background:var(--ok);border-color:var(--ok);color:#fff;font-size:16px}
+.msg{min-height:26px;margin:8px 0;font-weight:700}
+.ex,.ans{background:var(--okb);border-radius:12px;padding:8px;margin:8px 0}
+.ft{display:flex;gap:8px;margin-bottom:20px}.ft .b{flex:1}
+.vis{font-size:26px;line-height:1.6;margin:6px 0;word-break:break-all}.g{display:inline-block;margin:2px;padding:2px 6px;border:2px solid var(--ln);border-radius:10px}
+.bks{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.bk{min-width:70px;min-height:80px;border-radius:14px;border:2px dashed var(--pr);background:var(--bg);color:var(--tx);font-size:24px}.bk div{font-size:18px;word-break:break-all}
+.ly{display:grid;gap:2px;justify-content:center;margin:8px auto;font-size:30px;font-weight:700}
+.ly i{font-style:normal;text-align:center;min-height:36px}.lb{font-size:12px!important;color:var(--mu)}
+.cr{font-size:18px!important;color:var(--er);border:1px dashed var(--ln);border-radius:6px}.cr:empty{border:0}
+.mt{text-align:right!important}.c0{color:var(--bl)}.c1{color:var(--or)}.c2{color:var(--gr)}.rs{border-top:3px solid var(--tx)}
+.sp{font-size:20px;margin:8px 0;color:var(--or);font-weight:700}.big{font-size:90px}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+#fx span{position:absolute;top:-40px;animation:fall 2.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.pop{position:absolute;left:50%;top:40%;font-size:110px;animation:pop 1.1s ease-out forwards}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(0)}40%{transform:translate(-50%,-50%) scale(1.3)}100%{transform:translate(-50%,-90%) scale(1);opacity:0}}
+#modal{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;z-index:60}
+.mb{background:var(--cd);padding:20px;border-radius:16px;max-width:320px;text-align:center}
+</style></head><body>
+<div id="home"></div><div id="game" hidden></div>
+<div id="modal" hidden><div class="mb"><p id="mm"></p><div class="row"><button class="b gn" id="my">হ্যাঁ</button><button class="b" id="mn">না</button></div></div></div>
+<div id="fx"></div>
+<script>
+const $=s=>document.querySelector(s);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),P=a=>a[R(0,a.length-1)];
+const SH=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+function ld(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let prog=Object.assign({days:{},bn:true},ld('muldiv_prog',{})),sess=ld('muldiv_sess',{}),S=null,cd=1,buf='',msg='',vo=false;
+const n=x=>String(x).replace(/\d/g,d=>prog.bn?'০১২৩৪৫৬৭৮৯'[d]:d);
+const IT=[['🍪','বিস্কুট'],['🍎','আপেল'],['🍬','চকলেট'],['🥭','আম'],['🍊','কমলা'],['🌸','ফুল'],['⚽','বল']],NM=['রিয়া','তিতলি','মিম','নীলা','রাফি','সুমন'];
+const Ts=()=>cd<=7?[2,3,4,5]:[2,3,4,5,6,7,8,9,10],Mx=()=>cd<=7?50:100,QM=b=>Math.min(10,Math.floor(Mx()/b));
+const mc=a=>{const s=new Set([a]);let g=0;while(s.size<4&&g++<60){const v=a+R(-4,4)*(a>20?(R(0,1)?1:10):1);if(v>0)s.add(v)}return SH([...s])};
+const mk=(t,a,h,e)=>{const m=R(0,1);return{k:m?'mcq':'num',t,a,h,e,o:m?mc(a):null}};
+function SB(a,b,gd){const ds=String(a).split('').reverse().map(Number),L=ds.length,nm=['একক','দশক','শতক'],s=[],ca=[0],wr=[];let c=0;
+for(let p=0;p<L;p++){const d=ds[p],pr=d*b,base=pr+c;ca[p+1]=Math.floor(base/10);wr[p]=base%10;
+s.push({a:pr,q:`${nm[p]} ঘরে ${n(d)} × ${n(b)} = কত?`,h:`${n(b)} এর নামতা মনে করো: ${n(b)} × ${n(d)}`});
+if(c)s.push({a:base,q:`${n(pr)} এর সাথে হাতে-রাখা ${n(c)} যোগ করলে কত হবে?`,h:`${n(pr)} + ${n(c)}`});
+if(p<L-1){if(base>=10){s.push({a:base%10,q:`${n(base)} এর একক ঘরে কত লিখবে?`,h:`${n(base)} = ${n(Math.floor(base/10))} দশ আর ${n(base%10)} একক`,rv:'w'+p});
+s.push({a:Math.floor(base/10),q:'আর হাতে কত রাখবে?',h:`${n(base)} এ কয়টি দশ আছে?`,rv:'c'+(p+1)})}else s[s.length-1].rv='w'+p}
+c=Math.floor(base/10)}
+s.push({a:a*b,q:`তাহলে ${n(a)} × ${n(b)} = কত?`,h:'সব ঘরের উত্তর পাশাপাশি বসাও'});
+const e=`${n(a)} × ${n(b)} = ${n(a*b)}`;
+return gd?{k:'steps',gd:1,t:`${n(a)} × ${n(b)} = ?<br><small>ধাপে ধাপে করো</small>`,s,l:{ds,b,ca,wr},a:a*b,e}:{k:'num',t:`${n(a)} × ${n(b)} = ?`,a:a*b,h:'একক থেকে শুরু করো। হাতে রাখতে ভুলো না',e}}
+const GD=()=>cd<19?1:cd<=28?R(0,1):0;
+const G={
+div(){const b=P(Ts()),q=R(2,QM(b)),a=b*q;return mk(`${n(a)} ÷ ${n(b)} = ?`,q,`${n(b)} × ? = ${n(a)}। ${n(b)} এর নামতা মনে করো`,`${n(a)} কে ${n(b)} ভাগ করলে ${n(q)} হয়, কারণ ${n(b)} × ${n(q)} = ${n(a)}`)},
+dist(){const mx=cd<2?12:20;let g,k;do{g=R(2,5);k=R(2,5)}while(g*k>mx);const e=P(IT)[0];return{k:'num',t:`${n(g*k)}টি ${e} ${n(g)} জনকে সমান ভাগ করে দাও। ঝুড়িতে ট্যাপ করে একটি একটি করে দাও।`,dist:{n:g*k,g,e},a:k,h:`${n(g)} × ? = ${n(g*k)}`,e:`${n(g*k)} কে ${n(g)} ভাগ করলে ${n(k)} হয়, কারণ ${n(g)} × ${n(k)} = ${n(g*k)}`}},
+inv(){const b=P(Ts()),q=R(2,QM(b)),a=b*q;return mk(`${n(b)} × __ = ${n(a)}`,q,`${n(b)} এর নামতায় ${n(a)} কোথায় আছে?`,`${n(b)} × ${n(q)} = ${n(a)}, তাই ${n(a)} ÷ ${n(b)} = ${n(q)}`)},
+fam(){const p=P(Ts()),q=R(2,QM(p)),a=p*q,m=R(0,1),d=m?p:q;return mk(`${n(p)} × ${n(q)} = ${n(a)}। তাহলে ${n(a)} ÷ ${n(d)} = ?`,m?q:p,'গুণের উল্টোটাই ভাগ',`${n(a)} ÷ ${n(d)} = ${n(m?q:p)}, কারণ ${n(p)} × ${n(q)} = ${n(a)}`)},
+rsub(){const b=P(Ts()),q=R(2,6),a=b*q;return mk(`${n(a)} থেকে বারবার ${n(b)} বিয়োগ করলে কতবার বিয়োগ করলে ০ হবে?`,q,`${n(a)} − ${n(b)} − ${n(b)} … গুনে দেখো`,`${n(a)} থেকে ${n(b)} করে ${n(q)} বার বিয়োগ করলে ০ হয়, তাই ${n(a)} ÷ ${n(b)} = ${n(q)}`)},
+term(){const b=P(Ts()),q=R(2,QM(b)),a=b*q;if(q==b)return G.term();const w=P([['ভাজ্য',a],['ভাজক',b],['ভাগফল',q]]);return{k:'mcq',t:`${n(a)} ÷ ${n(b)} = ${n(q)}। এখানে ${w[0]} কোনটি?`,o:SH([a,b,q]),a:w[1],h:'যাকে ভাগ করি সে ভাজ্য, যা দিয়ে ভাগ করি সে ভাজক, উত্তর ভাগফল',e:`${n(a)} = ভাজ্য, ${n(b)} = ভাজক, ${n(q)} = ভাগফল`}},
+sd(){const[e,nm]=P(IT),b=P(Ts()),q=R(2,QM(b)),a=b*q,w=P(NM);return R(0,1)?mk(`${w} ${n(a)}টি ${nm} ${n(b)} জনকে সমান ভাগ করে দিল। প্রত্যেকে কয়টি পাবে?`,q,`${n(b)} × ? = ${n(a)}`,`${n(a)} ÷ ${n(b)} = ${n(q)}, কারণ ${n(b)} × ${n(q)} = ${n(a)}`):mk(`${w}-এর কাছে ${n(a)}টি ${nm} আছে। ${n(q)}টি করে থালায় রাখলে কয়টি থালা লাগবে?`,b,`${n(q)} × ? = ${n(a)}`,`${n(a)} ÷ ${n(q)} = ${n(b)}, কারণ ${n(q)} × ${n(b)} = ${n(a)}`)},
+sm(){const nm=P(IT)[1];if(cd>=19&&R(0,1)){const x=R(12,39),b=R(2,5);return mk(`${n(1)}টি খাতার দাম ${n(x)} টাকা। ${n(b)}টি খাতার দাম কত টাকা?`,x*b,`${n(x)} × ${n(b)} করো। হাতে রাখতে ভুলো না`,`${n(x)} × ${n(b)} = ${n(x*b)} টাকা`)}const b=R(2,9),q=R(2,9);return mk(`প্রতি ঝুড়িতে ${n(b)}টি ${nm}। ${n(q)}টি ঝুড়িতে মোট কয়টি ${nm}?`,b*q,`${n(b)} এর নামতা`,`${n(b)} × ${n(q)} = ${n(b*q)}`)},
+op(){const nm=P(IT)[1],b=R(2,9),q=R(2,9),a=b*q,m=R(0,1);return{k:'mcq',t:m?`${n(b)}টি থালায় ${n(q)}টি করে ${nm} আছে। মোট কয়টি ${nm}? কোন অপারেশন লাগবে?`:`${n(a)}টি ${nm} ${n(b)} জনকে সমান ভাগ করলে প্রত্যেকে কয়টি পাবে? কোন অপারেশন লাগবে?`,o:['× গুণ','÷ ভাগ'],a:m?'× গুণ':'÷ ভাগ',h:m?'সমান দল মিলিয়ে মোট খুঁজছি':'সমান ভাগ করছি',e:m?`সমান দল মিলিয়ে মোট খুঁজতে গুণ: ${n(b)} × ${n(q)} = ${n(a)}`:`সমান ভাগ করতে ভাগ: ${n(a)} ÷ ${n(b)} = ${n(q)}`}},
+chk(){const b=P(Ts()),q=R(2,QM(b)),a=b*q;return mk(`${n(a)} ÷ ${n(b)} = ${n(q)}। গুণ করে মেলাও: ${n(q)} × ${n(b)} = ?`,a,`${n(q)} × ${n(b)} করো`,`${n(q)} × ${n(b)} = ${n(a)}, তাই ভাগ ঠিক আছে`)},
+pv(){const x=R(12,98),m=R(0,1);return mk(`${n(x)} সংখ্যায় ${m?'দশকের':'এককের'} ঘরে কোন অঙ্ক?`,m?Math.floor(x/10):x%10,'ডান দিকের ঘর একক, তার বামে দশক',`${n(x)} = ${n(Math.floor(x/10))} দশ আর ${n(x%10)} একক`)},
+m1(){const b=R(2,4),m=Math.floor(9/b),t=R(1,m),o=R(1,m),a=t*10+o;return mk(`${n(a)} × ${n(b)} = ?`,a*b,'আগে একক, পরে দশক গুণ করো',`একক: ${n(o)}×${n(b)}=${n(o*b)}, দশক: ${n(t)}×${n(b)}=${n(t*b)}, উত্তর ${n(a*b)}`)},
+mc(){const b=R(2,cd<19?4:9),o=R(Math.ceil(10/b),9),t=R(1,cd<19?3:9),a=t*10+o,f=Math.floor(o*b/10);return mk(`${n(a)} × ${n(b)} = ?`,a*b,`একক ঘরে ${n(o)} × ${n(b)} = ${n(o*b)}। ${n(f)} হাতে রাখো`,`${n(o)}×${n(b)}=${n(o*b)} (লিখি ${n(o*b%10)}, হাতে ${n(f)}); ${n(t)}×${n(b)}=${n(t*b)}, ${n(t*b)}+${n(f)}=${n(t*b+f)}; উত্তর ${n(a*b)}`)},
+st(){const b=R(2,cd<19?4:9),o=R(Math.ceil(10/b),9),t=R(1,cd<19?3:9);return SB(t*10+o,b,GD())},
+st0(){const b=R(2,4),m=Math.floor(9/b);return SB(R(1,m)*10+R(1,m),b,1)},
+st3(){return SB(R(112,349),R(2,4),GD())},
+m3(){const a=R(112,349),b=R(2,4);return{k:'num',t:`${n(a)} × ${n(b)} = ?`,a:a*b,h:'ডান থেকে বাঁয়ে: একক, দশক, শতক গুণ করো। হাতে রাখো',e:`${n(a)} × ${n(b)} = ${n(a*b)}`}},
+div2(){const b=R(2,9),q=R(10,Math.floor(99/b)),a=b*q;return mk(`${n(a)} ÷ ${n(b)} = ?`,q,`${n(b)} × ${n(10)} = ${n(b*10)}। বাকিটা ভাগ করো`,`${n(a)} ÷ ${n(b)} = ${n(q)}, কারণ ${n(b)} × ${n(q)} = ${n(a)}`)},
+rem(){const[e,nm]=P(IT);let b,q,r,a;do{b=R(2,9);q=R(2,6);r=R(1,b-1);a=b*q+r}while(a>50);const vis=a<=30?`<div class="vis">${`<span class="g">${e.repeat(b)}</span>`.repeat(q)}<span class="g" style="border-style:dashed;border-color:var(--er)">${e.repeat(r)}</span></div>`:'';const w=R(0,1),an=w?q:r,mm=R(0,1);return{k:mm?'mcq':'num',o:mm?mc(an):null,t:`${n(a)}টি ${nm} ${n(b)}টি করে থালায় রাখলে ${w?'কয়টি থালা পূর্ণ হবে?':`বাকি কয়টি ${nm} থাকবে?`}`,v:cd<=26?vis:'',a:an,h:w?`${n(b)} এর নামতায় ${n(a)} এর কাছাকাছি যাও`:`${n(b)} × ${n(q)} = ${n(b*q)}। ${n(a)} থেকে বিয়োগ করো`,e:`${n(a)} ÷ ${n(b)} = ${n(q)} ভাগশেষ ${n(r)}, কারণ ${n(b)} × ${n(q)} = ${n(b*q)} আর ${n(a)} − ${n(b*q)} = ${n(r)}${vis}`}},
+err(){const b=R(2,4),o=R(Math.ceil(10/b),9),t=R(1,3),a=t*10+o,ob=o*b,O=['একক ঘরের গুণে ভুল','হাতে-রাখা সংখ্যা যোগ করা হয়নি','দশক ঘরের গুণে ভুল'];let x,y,tx,ex;
+if(R(0,1)){const w=ob%10,c=Math.floor(ob/10);x=t*b*10+w;tx=`${n(o)} × ${n(b)} = ${n(ob)}, একক ঘরে ${n(w)}, হাতে ${n(c)}।<br>${n(t)} × ${n(b)} = ${n(t*b)}।<br>উত্তর = ${n(x)}`;y=O[1];ex=`দশকের ${n(t*b)} এর সাথে হাতে-রাখা ${n(c)} যোগ করতে হতো। সঠিক উত্তর ${n(a*b)}`}
+else{const wp=ob+P([-1,1]),w=wp%10,c=Math.floor(wp/10);x=(t*b+c)*10+w;tx=`${n(o)} × ${n(b)} = ${n(wp)}, একক ঘরে ${n(w)}, হাতে ${n(c)}।<br>${n(t)} × ${n(b)} = ${n(t*b)}, ${n(t*b)} + ${n(c)} = ${n(t*b+c)}।<br>উত্তর = ${n(x)}`;y=O[0];ex=`${n(o)} × ${n(b)} = ${n(ob)}, ${n(wp)} নয়। সঠিক উত্তর ${n(a*b)}`}
+return{k:'mcq',t:`${n(a)} × ${n(b)} এর একটি সমাধান:<br>${tx}<br><b>কোন ধাপে ভুল?</b>`,o:O,a:y,h:'প্রতিটি ধাপ নিজে গুণ করে মেলাও',e:ex}},
+rev(){const m=R(0,2);if(m==0){const x=R(20,60),y=R(11,39);return mk(`${n(x)} + ${n(y)} = ?`,x+y,'একক আর দশক আলাদা করে যোগ করো',`${n(x)} + ${n(y)} = ${n(x+y)}`)}if(m==1){const x=R(40,99),y=R(11,x-10);return mk(`${n(x)} − ${n(y)} = ?`,x-y,'একক থেকে একক, দশক থেকে দশক বিয়োগ করো',`${n(x)} − ${n(y)} = ${n(x-y)}`)}const x=R(2,10),y=R(2,10);return mk(`${n(x)} × ${n(y)} = ?`,x*y,`${n(x)} এর নামতা মনে করো`,`${n(x)} × ${n(y)} = ${n(x*y)}`)}};
+const PL=[0,'dist:9,sd:5,inv:3,div:3','dist:7,sd:5,inv:4,div:4','rsub:8,inv:4,div:4,sd:4','inv:6,fam:6,div:4,sd:4','term:7,div:6,fam:4,sd:3','div:8,fam:4,inv:4,term:2,sd:2','div:6,fam:4,inv:3,term:2,sd:3,dist:2',
+'div:9,inv:5,fam:3,sd:3','div:8,chk:4,sd:5,inv:3','div:7,chk:4,sd:5,fam:4','div:7,op:5,sd:4,chk:4','div:6,op:5,sd:5,chk:4','div:6,op:4,sd:4,chk:3,fam:3','div:5,inv:3,chk:3,sd:3,op:3,rev:3',
+'pv:4,m1:7,st0:6,rev:3','m1:8,st0:5,pv:2,rev:2,mc:3','st:6,mc:6,m1:4,rev:2,pv:2','st:7,mc:7,m1:3,rev:3','st:6,mc:8,sm:3,rev:3','st:5,mc:8,sm:4,m1:3','st:4,mc:6,m1:3,pv:2,sm:3,rev:2',
+'m3:6,st3:5,mc:5,sm:4','m3:7,st3:4,mc:5,sm:4','m3:7,st3:3,mc:4,sm:3,div2:3','div2:6,rem:6,mc:4,sm:2,err:2','div2:5,rem:6,err:3,sm:3,mc:3','rem:5,err:4,sm:4,op:3,div2:4','mc:4,div2:4,rem:4,m3:3,op:2,err:3',
+'div:3,rem:3,mc:3,st:3,m3:2,err:2,op:2,sm:2','div2:3,rem:3,mc:3,st:2,st3:3,err:2,op:2,sm:2'];
+function build(d){cd=d;let l=[];PL[d].split(',').forEach(x=>{const[c,k]=x.split(':');for(let i=0;i<k;i++)l.push(c)});const out=[],seen=new Set();SH(l).slice(0,20).forEach(c=>{let q,g=0;do{q=G[c]()}while(seen.has(q.t)&&++g<30);seen.add(q.t);out.push(q)});return out}
+function show(x){$('#home').hidden=x!='home';$('#game').hidden=x!='game'}
+function home(){S=null;show('home');let h=`<a class="lk" href="../">🏠 সব গেম</a><h1>✖️ ভাগ ও গুণ</h1><div class="row"><button class="b ${prog.bn?'on':''}" onclick="sb(1)">১২৩ বাংলা অঙ্ক</button><button class="b ${prog.bn?'':'on'}" onclick="sb(0)">123 English</button></div>`;
+[['সপ্তাহ ১: ভাগের ধারণা',1,7],['সপ্তাহ ২: ভাগের অনুশীলন',8,14],['সপ্তাহ ৩: হাতে রেখে গুণ',15,21],['সপ্তাহ ৪: মিলিত অনুশীলন',22,28],['চ্যালেঞ্জ',29,30]].forEach(([t,a,b])=>{h+=`<h2>${t}</h2><div class="gr">`;for(let d=a;d<=b;d++){const p=prog.days[d],m=sess[d];h+=`<button class="dy ${p?'dn':m?'md':''}" onclick="start(${d})">${n(d)}<small>${p?'⭐'+n(p.sc):m?'▶':[14,21,28].includes(d)?'🔁':''}</small></button>`}h+='</div>'});
+$('#home').innerHTML=h+'<div class="row"><button class="b rd" onclick="rst()">🗑️ অ্যাপ রিসেট</button></div>'}
+function sb(v){prog.bn=!!v;sv('muldiv_prog',prog);home()}
+function ask(m,f){$('#mm').textContent=m;$('#modal').hidden=false;$('#my').onclick=()=>{$('#modal').hidden=true;f()};$('#mn').onclick=()=>{$('#modal').hidden=true}}
+function rst(){ask('সব অগ্রগতি মুছে যাবে। নিশ্চিত?',()=>{try{localStorage.removeItem('muldiv_sess')}catch(e){}prog={days:{},bn:prog.bn};sess={};sv('muldiv_prog',prog);home()})}
+function rs(){ask('এই দিনের কুইজ নতুন করে শুরু করবে?',()=>start(S.d,1))}
+function start(d,fresh){const s=sess[d];if(!fresh&&s&&s.qs&&s.qs.length==20)S=s;else{S={d,qs:build(d),st:Array.from({length:20},()=>({ok:0,tr:0,f:0,si:0,bad:[],pl:null})),cur:0};}buf='';msg='';sv2();show('game');draw()}
+function sv2(){sess[S.d]=S;sv('muldiv_sess',sess)}
+const pad=()=>`<div class="dsp" id="dsp">${buf?n(buf):'＿'}</div><div class="pd">${[1,2,3,4,5,6,7,8,9].map(d=>`<button onclick="np('${d}')">${n(d)}</button>`).join('')}<button onclick="np('d')">মুছো</button><button onclick="np('0')">${n(0)}</button><button class="gn" onclick="np('k')">ঠিক আছে</button></div>`;
+const distOk=(q,s)=>s.ok||(s.pl&&s.pl.reduce((a,b)=>a+b,0)==q.dist.n&&s.pl.every(x=>x==s.pl[0]));
+function distw(q,s){const N=q.dist.n,g=q.dist.g,e=q.dist.e;if(!s.pl)s.pl=Array(g).fill(0);const left=N-s.pl.reduce((a,b)=>a+b,0);
+let h=`<div class="vis">${e.repeat(left)||'✔️'}</div><div class="bks">`+s.pl.map((c,i)=>`<button class="bk" ${left&&!s.ok?'':'disabled'} onclick="dp(${i})">🧺<div>${e.repeat(c)}</div></button>`).join('')+'</div>';
+if(!left&&!distOk(q,s))h+='<div class="msg">সমান হয়নি!</div><button class="b" onclick="dr()">↺ আবার সাজাও</button>';
+else if(!left&&!s.ok)h+=`<div class="sp">প্রত্যেক ঝুড়িতে কয়টি?</div>`;return h}
+function dp(i){S.st[S.cur].pl[i]++;sv2();draw()}function dr(){S.st[S.cur].pl=null;sv2();draw()}
+function lay(q,s){const{ds,b,ca,wr}=q.l,L=ds.length,rv=new Set(q.s.slice(0,s.ok?q.s.length:s.si).map(x=>x.rv).filter(Boolean)),pr=String(q.a).padStart(L+1,' '),nm=['একক','দশক','শতক'];
+const row=f=>{let h='';for(let k=L;k>=0;k--)h+=f(k);return h};
+return `<div class="ly" style="grid-template-columns:repeat(${L+1},48px)">`+row(k=>`<i class="lb">${k<L?nm[k]:''}</i>`)+row(k=>`<i class="cr">${k>=1&&k<L?(rv.has('c'+k)?n(ca[k]):'·'):''}</i>`)+row(k=>`<i class="c${k}">${k<L?n(ds[k]):''}</i>`)+`<i class="mt" style="grid-column:1/-1">× ${n(b)}</i>`+row(k=>`<i class="rs">${s.ok?(pr[L-k]==' '?'':n(pr[L-k])):(rv.has('w'+k)?n(wr[k]):'')}</i>`)+'</div>'}
+function draw(){const q=S.qs[S.cur],s=S.st[S.cur],sc=S.st.filter(x=>x.f).length,last=S.cur==19;
+let h=`<div class="top"><button class="ib" onclick="home()">🏠</button><button class="ib" onclick="rs()">🔄</button><b>দিন ${n(S.d)}</b><span>⭐ ${n(sc)}</span><button class="ib" id="sp" onclick="spk()" style="display:${vo?'':'none'}">🔊</button></div>`;
+h+='<div class="nav">'+S.st.map((x,i)=>`<button class="nb${x.ok?' dn':''}${i==S.cur?' cu':''}" onclick="go(${i})">${n(i+1)}</button>`).join('')+'</div>';
+h+=`<div class="card"><div class="qt" id="qt">${q.t}</div>${q.v||''}`;
+if(q.gd)h+=lay(q,s);if(q.dist)h+=distw(q,s);
+if(s.ok)h+=`<div class="ans">✅ ${n(q.a)}</div><div class="ex">💡 ${q.e}</div>`;
+else if(q.k=='mcq')h+='<div class="op">'+q.o.map((o,i)=>`<button class="b${s.bad.includes(i)?' er':''}" ${s.bad.includes(i)?'disabled':''} onclick="pk(${i})">${n(o)}</button>`).join('')+'</div>';
+else if(!q.dist||distOk(q,s)){if(q.k=='steps')h+=`<div class="sp">${q.s[s.si].q}</div>`;h+=pad()}
+h+=`<div class="msg">${msg}</div></div><div class="ft"><button class="b" ${S.cur?'':'disabled'} onclick="go(${S.cur-1})">◀ আগের</button><button class="b gn" ${(last?S.st.every(x=>x.ok):s.ok)?'':'disabled'} onclick="nx()">${last?'শেষ 🏆':'পরের ▶'}</button></div>`;
+$('#game').innerHTML=h}
+function go(i){if(i<0||i>19)return;S.cur=i;buf='';msg='';sv2();draw()}
+function nx(){if(S.cur<19)go(S.cur+1);else if(S.st.every(x=>x.ok))end()}
+function np(c){if(c=='k')return sub();if(c=='d')buf=buf.slice(0,-1);else if(buf.length<4)buf+=c;$('#dsp').textContent=buf?n(buf):'＿'}
+function good(s,q){s.ok=1;s.f=s.tr?0:1;if(q.dist)s.pl=Array(q.dist.g).fill(q.a);msg=P(['দারুণ! 🎉','সাবাশ! 🌟','চমৎকার! 👏','অসাধারণ! ✨']);sv2();draw();boom()}
+function bad(s,q,st){s.tr++;msg='ঠিক হয়নি, আবার চেষ্টা করো! 💪'+((st||s.tr>=2)?`<br>💡 ${st?st.h:q.h}`:'');sv2();draw()}
+function sub(){if(!buf)return;const q=S.qs[S.cur],s=S.st[S.cur],v=+buf,st=q.k=='steps'?q.s[s.si]:null;buf='';
+if(v===(st?st.a:q.a)){if(st&&++s.si<q.s.length){msg='👍 ঠিক! পরের ধাপ:';sv2();return draw()}good(s,q)}else bad(s,q,st)}
+function pk(i){const q=S.qs[S.cur],s=S.st[S.cur];if(String(q.o[i])===String(q.a))good(s,q);else{s.bad.push(i);bad(s,q)}}
+function end(){const sc=S.st.filter(x=>x.f).length,d=S.d,t=sc>=17?['🏆','সোনার ট্রফি!']:sc>=12?['🥈','রুপার ট্রফি!']:['🥉','ব্রোঞ্জ ট্রফি!'];
+prog.days[d]={sc};sv('muldiv_prog',prog);delete sess[d];sv('muldiv_sess',sess);
+$('#game').innerHTML=`<div class="card"><div class="big">${t[0]}</div><h2>${t[1]}</h2><p>স্কোর: ${n(sc)} / ${n(20)}</p><div class="row"><button class="b" onclick="start(${d},1)">🔁 আবার খেলো</button>${d<30?`<button class="b gn" onclick="start(${d+1})">পরের দিন ▶</button>`:''}<button class="b" onclick="home()">🏠 হোম</button></div></div>`;boom();setTimeout(boom,700)}
+function boom(){const f=$('#fx');for(let i=0;i<28;i++){const e=document.createElement('span');e.textContent=P(['🎈','⭐','🎉','✨']);e.style.cssText=`left:${R(0,95)}%;animation-delay:${R(0,8)/10}s;font-size:${R(18,34)}px`;f.appendChild(e);setTimeout(()=>e.remove(),3200)}const p=document.createElement('div');p.className='pop';p.textContent='⭐';f.appendChild(p);setTimeout(()=>p.remove(),1200)}
+function chkv(){try{vo=speechSynthesis.getVoices().some(v=>/^bn/i.test(v.lang))}catch(e){vo=false}const b=$('#sp');if(b)b.style.display=vo?'':'none'}
+function spk(){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($('#qt').textContent);u.lang='bn-BD';speechSynthesis.speak(u)}catch(e){}}
+try{speechSynthesis.onvoiceschanged=chkv;chkv()}catch(e){}
+home();
+</script></body></html>
