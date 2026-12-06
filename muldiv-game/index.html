@@ -51,6 +51,7 @@ h1,h2{text-align:center;margin:8px 0}h2{font-size:16px;margin-top:14px;color:var
 .tl.sel{outline:4px solid var(--bl)}.tl.fl{position:fixed;transform:translate(-50%,-50%);pointer-events:none;z-index:70;opacity:.9}
 .sl{border:2px dashed var(--pr)!important;border-radius:8px;background:var(--bg);cursor:pointer;color:var(--pr)}
 .hn{font-size:14px;color:var(--mu)}
+.cs{outline:3px solid var(--bl);animation:bk 1s steps(2) infinite}@keyframes bk{50%{background:var(--okb)}}
 </style></head><body>
 <div id="home"></div><div id="game" hidden></div>
 <div id="modal" hidden><div class="mb"><p id="mm"></p><div class="row"><button class="b gn" id="my">হ্যাঁ</button><button class="b" id="mn">না</button></div></div></div>
@@ -71,9 +72,9 @@ function SB(a,b,gd){const ds=String(a).split('').reverse().map(Number),L=ds.leng
 for(let p=0;p<L;p++){const d=ds[p],pr=d*b,base=pr+c;ca[p+1]=Math.floor(base/10);wr[p]=base%10;
 s.push({a:pr,q:`${nm[p]} ঘরে ${n(d)} × ${n(b)} = কত?`,h:`${n(b)} এর নামতা মনে করো: ${n(b)} × ${n(d)}`});
 if(c)s.push({a:base,q:`${n(pr)} এর সাথে হাতে-রাখা ${n(c)} যোগ করলে কত হবে?`,h:`${n(pr)} + ${n(c)}`});
-if(p<L-1){s.push({a:base%10,dr:[{k:'r'+p,v:base%10}],q:`${n(base)} এর একক ঘরে কত লিখবে? সংখ্যাটি টেনে সঠিক ঘরে বসাও`,h:`${n(base)} = ${n(Math.floor(base/10))} দশ আর ${n(base%10)} একক। একক ঘর সবচেয়ে ডানে`,rv:'w'+p});
-if(base>=10)s.push({a:Math.floor(base/10),dr:[{k:'c'+(p+1),v:Math.floor(base/10)}],q:'আর হাতে কত রাখবে? সংখ্যাটি দশকের ওপরের ঘরে বসাও',h:`${n(base)} এ কয়টি দশ আছে?`,rv:'c'+(p+1)})}
-if(p==L-1)s.push({a:base,dr:[{k:'r'+p,v:base%10}].concat(base>=10?[{k:'r'+L,v:Math.floor(base/10)}]:[]),q:`এখন লেখা আছে ${n(wr.slice(0,p).reverse().join(''))}। ${n(base)} কে এর বাঁয়ে বসাও`,h:'নতুন অঙ্ক আগের অঙ্কের বাঁয়ে বসে',rv:'w'+p});
+if(p<L-1){s.push({a:base%10,dr:[{k:'r'+p,v:base%10}],q:`${n(base)} এর একক ঘরে কত লিখবে? ঘরে ট্যাপ করে লেখো`,h:`${n(base)} = ${n(Math.floor(base/10))} দশ আর ${n(base%10)} একক। একক ঘর সবচেয়ে ডানে`,rv:'w'+p});
+if(base>=10)s.push({a:Math.floor(base/10),dr:[{k:'c'+(p+1),v:Math.floor(base/10)}],q:'আর হাতে কত রাখবে? সংখ্যাটি দশকের ওপরের ছোট ঘরে লেখো',h:`${n(base)} এ কয়টি দশ আছে?`,rv:'c'+(p+1)})}
+if(p==L-1)s.push({a:base,dr:[{k:'r'+p,v:base%10}].concat(base>=10?[{k:'r'+L,v:Math.floor(base/10)}]:[]),q:`এখন লেখা আছে ${n(wr.slice(0,p).reverse().join(''))}। ${n(base)} কে এর বাঁয়ে লেখো`,h:'নতুন অঙ্ক আগের অঙ্কের বাঁয়ে বসে',rv:'w'+p});
 c=Math.floor(base/10)}
 s.push({a:a*b,q:`তাহলে ${n(a)} × ${n(b)} = কত?`,h:'সব ঘরের উত্তর পাশাপাশি বসাও'});
 const e=`${n(a)} × ${n(b)} = ${n(a*b)}`;
@@ -111,7 +112,7 @@ const PL=[0,'dist:9,sd:5,inv:3,div:3','dist:7,sd:5,inv:4,div:4','rsub:8,inv:4,di
 'div:3,rem:3,mc:3,st:3,m3:2,err:2,op:2,sm:2','div2:3,rem:3,mc:3,st:2,st3:3,err:2,op:2,sm:2'];
 function build(d){cd=d;let l=[];PL[d].split(',').forEach(x=>{const[c,k]=x.split(':');for(let i=0;i<k;i++)l.push(c)});const out=[],seen=new Set();SH(l).slice(0,20).forEach(c=>{let q,g=0;do{q=G[c]()}while(seen.has(q.t)&&++g<30);seen.add(q.t);out.push(q)});return out}
 function show(x){$('#home').hidden=x!='home';$('#game').hidden=x!='game'}
-function home(){S=null;show('home');let h=`<a class="lk" href="../">🏠 সব গেম</a><h1>✖️ ভাগ ও গুণ</h1><p class="hn" style="text-align:center;margin:0">সংস্করণ ৬ (আগে ডানে, পরে বাঁয়ে বসানো)</p><div class="row"><button class="b ${prog.bn?'on':''}" onclick="sb(1)">১২৩ বাংলা অঙ্ক</button><button class="b ${prog.bn?'':'on'}" onclick="sb(0)">123 English</button></div>`;
+function home(){S=null;show('home');let h=`<a class="lk" href="../">🏠 সব গেম</a><h1>✖️ ভাগ ও গুণ</h1><p class="hn" style="text-align:center;margin:0">সংস্করণ ৭ (কার্সর রেখে লেখা)</p><div class="row"><button class="b ${prog.bn?'on':''}" onclick="sb(1)">১২৩ বাংলা অঙ্ক</button><button class="b ${prog.bn?'':'on'}" onclick="sb(0)">123 English</button></div>`;
 [['সপ্তাহ ১: ভাগের ধারণা',1,7],['সপ্তাহ ২: ভাগের অনুশীলন',8,14],['সপ্তাহ ৩: হাতে রেখে গুণ',15,21],['সপ্তাহ ৪: মিলিত অনুশীলন',22,28],['চ্যালেঞ্জ',29,30]].forEach(([t,a,b])=>{h+=`<h2>${t}</h2><div class="gr">`;for(let d=a;d<=b;d++){const p=prog.days[d],m=sess[d];h+=`<button class="dy ${p?'dn':m?'md':''}" onclick="start(${d})">${n(d)}<small>${p?'⭐'+n(p.sc):m?'▶':[14,21,28].includes(d)?'🔁':''}</small></button>`}h+='</div>'});
 $('#home').innerHTML=h+'<div class="row"><button class="b rd" onclick="rst()">🗑️ অ্যাপ রিসেট</button></div>'}
 function sb(v){prog.bn=!!v;sv('muldiv_prog',prog);home()}
@@ -127,28 +128,15 @@ let h=`<div class="vis">${e.repeat(left)||'✔️'}</div><div class="bks">`+s.pl
 if(!left&&!distOk(q,s))h+='<div class="msg">সমান হয়নি!</div><button class="b" onclick="dr()">↺ আবার সাজাও</button>';
 else if(!left&&!s.ok)h+=`<div class="sp">প্রত্যেক ঝুড়িতে কয়টি?</div>`;return h}
 function dp(i){S.st[S.cur].pl[i]++;sv2();draw()}function dr(){S.st[S.cur].pl=null;sv2();draw()}
+let cel=null;
 function lay(q,s){const{ds,b,ca,wr}=q.l,L=ds.length,rv=new Set(q.s.slice(0,s.ok?q.s.length:s.si).map(x=>x.rv).filter(Boolean)),pr=String(q.a).padStart(L+1,' '),nm=['একক','দশক','শতক'];
 const cu=!s.ok&&q.s[s.si],dz=s.dz||{},hs=t=>cu&&cu.dr&&cu.dr.some(x=>x.k[0]==t);
-const sl=(key,t)=>`<i class="${key[0]=='c'?'cr':'rs'} sl" data-slot="${key}" onclick="slotTap('${key}')">${t}</i>`;
-const cc=k=>{if(!(k>=1&&k<L))return '<i class="cr"></i>';if(rv.has('c'+k))return `<i class="cr">${n(ca[k])}</i>`;if(dz['c'+k]!==undefined)return `<i class="cr">${n(dz['c'+k])}</i>`;return hs('c')?sl('c'+k,'▢'):'<i class="cr">·</i>'};
-const fl=k=>(k==L?(rv.has('w'+(L-1))&&ca[L]>0):rv.has('w'+k))||dz['r'+k]!==undefined;let f=0;while(f<=L&&fl(f))f++;
-const rc=k=>{let v=s.ok?(pr[L-k]==' '?'':n(pr[L-k])):(k==L?(rv.has('w'+(L-1))&&ca[L]?n(ca[L]):''):(rv.has('w'+k)?n(wr[k]):''));if(v===''&&dz['r'+k]!==undefined)v=n(dz['r'+k]);return v===''&&hs('r')&&k==f?sl('r'+k,'▢'):`<i class="rs">${v}</i>`};
+const cl=(key,cls)=>`<i class="${cls} sl${cel==key?' cs':''}" onclick="slotTap('${key}')">${cel==key?(buf?n(buf):'|'):'▢'}</i>`;
+const cc=k=>{if(!(k>=1&&k<L))return '<i class="cr"></i>';if(rv.has('c'+k))return `<i class="cr">${n(ca[k])}</i>`;if(dz['c'+k]!==undefined)return `<i class="cr">${n(dz['c'+k])}</i>`;return hs('c')?cl('c'+k,'cr'):'<i class="cr">·</i>'};
+const rc=k=>{let v=s.ok?(pr[L-k]==' '?'':n(pr[L-k])):(k==L?(rv.has('w'+(L-1))&&ca[L]?n(ca[L]):''):(rv.has('w'+k)?n(wr[k]):''));if(v===''&&dz['r'+k]!==undefined)v=n(dz['r'+k]);return v===''&&hs('r')?cl('r'+k,'rs'):`<i class="rs">${v}</i>`};
 const row=f=>{let h='';for(let k=L;k>=0;k--)h+=f(k);return h};
-return `<div class="ly" style="grid-template-columns:repeat(${L+1},48px)">`+row(k=>`<i class="lb">${k<L?nm[k]:''}</i>`)+row(cc)+row(k=>`<i class="c${k}">${k<L?n(ds[k]):''}</i>`)+`<i class="mt" style="grid-column:1/-1">× ${n(b)}</i>`+row(rc)+'</div>'+(hs('r')?`<div class="sp">${f?'⬅️ আগের অঙ্কের বাঁয়ে বসাও':'➡️ সবচেয়ে ডানের ঘরে বসাও (একক ঘর)'}</div>`:'')}
-let sel=null,dg=null;
-function tray(s,c){if(!s.tl){const vs=c.dr.map(x=>x.v),ds=SH([0,1,2,3,4,5,6,7,8,9].filter(x=>!vs.includes(x))).slice(0,vs.length==1?3:2);s.tl=SH(vs.concat(ds))}
-return '<div class="tray">'+s.tl.map((v,i)=>`<div class="tl${sel===i?' sel':''}" data-i="${i}">${n(v)}</div>`).join('')+'</div><div class="hn">টেনে বসাও, অথবা সংখ্যায় ট্যাপ করে তারপর ঘরে ট্যাপ করো</div>'}
-function drop(i,key){const q=S.qs[S.cur],s=S.st[S.cur];if(s.ok)return;const st=q.s[s.si];if(!st||!st.dr||!s.tl||s.tl[i]===undefined)return;s.dz=s.dz||{};const v=s.tl[i],t=st.dr.find(x=>x.k==key);
-if(!t||s.dz[key]!==undefined){s.tr++;msg='ঠিক ঘর নয়। আবার চেষ্টা করো! 💪<br>💡 '+st.h;sel=null;sv2();return draw()}
-if(t.v!==v){s.tr++;msg='ঠিক সংখ্যা নয়। আবার চেষ্টা করো! 💪<br>💡 '+st.h;sel=null;sv2();return draw()}
-s.dz[key]=v;s.tl.splice(i,1);sel=null;msg='👍 ঠিক!';
-if(st.dr.every(x=>s.dz[x.k]!==undefined)){s.si++;s.dz={};s.tl=null;msg='👍 ঠিক! পরের ধাপ:'}
-sv2();draw()}
-function slotTap(k){if(sel!==null)drop(sel,k)}
-document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('.tl');if(!t||t.classList.contains('fl'))return;e.preventDefault();dg={i:+t.dataset.i,x:e.clientX,y:e.clientY,el:null,t}});
-document.addEventListener('pointermove',e=>{if(!dg)return;if(!dg.el&&Math.hypot(e.clientX-dg.x,e.clientY-dg.y)>8){const c=dg.t.cloneNode(true);c.className='tl fl';document.body.appendChild(c);dg.el=c}if(dg.el){dg.el.style.left=e.clientX+'px';dg.el.style.top=e.clientY+'px'}});
-document.addEventListener('pointerup',e=>{if(!dg)return;const g=dg;dg=null;if(g.el){g.el.remove();const o=document.elementFromPoint(e.clientX,e.clientY),sl=o&&o.closest('[data-slot]');if(sl)drop(g.i,sl.dataset.slot);else{sel=null;draw()}}else{sel=sel===g.i?null:g.i;draw()}});
-document.addEventListener('pointercancel',()=>{if(dg){if(dg.el)dg.el.remove();dg=null}});
+return `<div class="ly" style="grid-template-columns:repeat(${L+1},48px)">`+row(k=>`<i class="lb">${k<L?nm[k]:''}</i>`)+row(cc)+row(k=>`<i class="c${k}">${k<L?n(ds[k]):''}</i>`)+`<i class="mt" style="grid-column:1/-1">× ${n(b)}</i>`+row(rc)+'</div>'}
+function slotTap(k){cel=k;draw()}
 function draw(){const q=S.qs[S.cur],s=S.st[S.cur],sc=S.st.filter(x=>x.f).length,last=S.cur==19;
 let h=`<div class="top"><button class="ib" onclick="home()">🏠</button><button class="ib" onclick="rs()">🔄</button><b>দিন ${n(S.d)}</b><span>⭐ ${n(sc)}</span><button class="ib" id="sp" onclick="spk()" style="display:${vo?'':'none'}">🔊</button></div>`;
 h+='<div class="nav">'+S.st.map((x,i)=>`<button class="nb${x.ok?' dn':''}${i==S.cur?' cu':''}" onclick="go(${i})">${n(i+1)}</button>`).join('')+'</div>';
@@ -156,16 +144,20 @@ h+=`<div class="card"><div class="qt" id="qt">${q.t}</div>${q.v||''}`;
 if(q.gd)h+=lay(q,s);if(q.dist)h+=distw(q,s);
 if(s.ok)h+=`<div class="ans">✅ ${n(q.a)}</div><div class="ex">💡 ${q.e}</div>`;
 else if(q.k=='mcq')h+='<div class="op">'+q.o.map((o,i)=>`<button class="b${s.bad.includes(i)?' er':''}" ${s.bad.includes(i)?'disabled':''} onclick="pk(${i})">${n(o)}</button>`).join('')+'</div>';
-else if(!q.dist||distOk(q,s)){if(q.k=='steps'){const c=q.s[s.si];h+=`<div class="sp">${c.q}</div>`;if(c.dr)h+=tray(s,c);else if(c.req)h+=`<div class="row"><button class="b${pm=='L'?' on':''}" onclick="pmode('L')">⬅️ বামে বসাও</button><button class="b${pm=='R'?' on':''}" onclick="pmode('R')">ডানে বসাও ➡️</button></div>`}if(!(q.k=='steps'&&q.s[s.si].dr))h+=pad()}
+else if(!q.dist||distOk(q,s)){if(q.k=='steps'){const c=q.s[s.si];h+=`<div class="sp">${c.q}</div>`;if(c.dr)h+='<div class="hn">যে ঘরে লিখবে সেখানে ট্যাপ করো, তারপর সংখ্যা লেখো</div>';else if(c.req)h+=`<div class="row"><button class="b${pm=='L'?' on':''}" onclick="pmode('L')">⬅️ বামে বসাও</button><button class="b${pm=='R'?' on':''}" onclick="pmode('R')">ডানে বসাও ➡️</button></div>`}h+=pad()}
 h+=`<div class="msg">${msg}</div></div><div class="ft"><button class="b" ${S.cur?'':'disabled'} onclick="go(${S.cur-1})">◀ আগের</button><button class="b gn" ${(last?S.st.every(x=>x.ok):s.ok)?'':'disabled'} onclick="nx()">${last?'শেষ 🏆':'পরের ▶'}</button></div>`;
 $('#game').innerHTML=h}
-function go(i){sel=null;if(i<0||i>19)return;S.cur=i;buf='';msg='';sv2();draw()}
+function go(i){cel=null;if(i<0||i>19)return;S.cur=i;buf='';msg='';sv2();draw()}
 function nx(){if(S.cur<19)go(S.cur+1);else if(S.st.every(x=>x.ok))end()}
 function pmode(m){pm=m;draw()}
-function np(c){if(c=='k')return sub();if(c=='d')buf=buf.slice(0,-1);else if(buf.length<4)buf+=c;$('#dsp').textContent=buf?n(buf):'＿'}
+function np(c){if(c=='k')return sub();const q=S.qs[S.cur],s=S.st[S.cur],dr=q.k=='steps'&&!s.ok&&q.s[s.si].dr;if(c=='d')buf=buf.slice(0,-1);else if(buf.length<(dr?1:4))buf+=c;if(dr)return draw();$('#dsp').textContent=buf?n(buf):'＿'}
 function good(s,q){s.ok=1;s.f=s.tr?0:1;if(q.dist)s.pl=Array(q.dist.g).fill(q.a);msg=P(['দারুণ! 🎉','সাবাশ! 🌟','চমৎকার! 👏','অসাধারণ! ✨']);sv2();draw();boom()}
 function bad(s,q,st){s.tr++;msg='ঠিক হয়নি, আবার চেষ্টা করো! 💪'+((st||s.tr>=2)?`<br>💡 ${st?st.h:q.h}`:'');sv2();draw()}
 function sub(){if(!buf)return;const q=S.qs[S.cur],s=S.st[S.cur],v=+buf,st=q.k=='steps'?q.s[s.si]:null;buf='';
+if(st&&st.dr){s.dz=s.dz||{};if(!cel){msg='আগে যে ঘরে লিখবে সেখানে ট্যাপ করো 👆';buf='';return draw()}const t=st.dr.find(x=>x.k==cel);
+if(!t||s.dz[cel]!==undefined){s.tr++;msg='ঠিক ঘর নয়। আবার চেষ্টা করো! 💪<br>💡 '+st.h;buf='';cel=null;sv2();return draw()}
+if(t.v!==v){s.tr++;msg='ঠিক সংখ্যা নয়। আবার চেষ্টা করো! 💪<br>💡 '+st.h;buf='';sv2();return draw()}
+s.dz[cel]=v;cel=null;buf='';msg='👍 ঠিক!';if(st.dr.every(x=>s.dz[x.k]!==undefined)){s.si++;s.dz={};msg='👍 ঠিক! পরের ধাপ:'}sv2();return draw()}
 if(st&&st.req&&v===st.a&&pm!==st.req){if(!pm){msg='আগে ⬅️ বামে বা ডানে বাটন বেছে নাও';buf=String(v)}else{s.tr++;msg=st.req=='L'?'এই অঙ্ক আগের অঙ্কের বাঁয়ে বসে। ⬅️ বামে বসাও চাপো':'প্রথম অঙ্ক ডানের একক ঘরে বসে। ডানে বসাও ➡️ চাপো';buf=''}sv2();return draw()}
 if(v===(st?st.a:q.a)){if(st&&++s.si<q.s.length){msg='👍 ঠিক! পরের ধাপ:';sv2();return draw()}good(s,q)}else bad(s,q,st)}
 function pk(i){const q=S.qs[S.cur],s=S.st[S.cur];if(String(q.o[i])===String(q.a))good(s,q);else{s.bad.push(i);bad(s,q)}}
